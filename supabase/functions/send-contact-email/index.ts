@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { detectSpam } from "./spam.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -37,7 +38,7 @@ function validateFormData(data: ContactFormData): ValidationError[] {
   // Email: required, valid format
   if (!data.email || data.email.trim().length === 0) {
     errors.push({ field: "email", message: "E-Mail ist erforderlich" });
-  } else if (!validateEmail(data.email)) {
+  } else if (data.email.length > 254 || !validateEmail(data.email)) {
     errors.push({ field: "email", message: "Ungültige E-Mail-Adresse" });
   }
 
@@ -73,14 +74,15 @@ function formatDate(): string {
   return now.toLocaleDateString("de-CH", options) + " Uhr";
 }
 
+const esc = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
 function createEmailHtml(data: ContactFormData): string {
-  const escapedName = data.name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const escapedEmail = data.email.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const escapedPhone = data.phone ? data.phone.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "Nicht angegeben";
-  const escapedService = data.service ? data.service.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "Nicht angegeben";
-  const escapedMessage = data.message 
-    ? data.message.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") 
-    : "Keine Nachricht";
+  const escapedName = esc(data.name);
+  const escapedEmail = esc(data.email);
+  const escapedPhone = data.phone ? esc(data.phone) : "Nicht angegeben";
+  const escapedService = data.service ? esc(data.service) : "Nicht angegeben";
+  const escapedMessage = data.message ? esc(data.message).replace(/\n/g, "<br>") : "Keine Nachricht";
 
   return `
 <!DOCTYPE html>
@@ -166,11 +168,27 @@ const handler = async (req: Request): Promise<Response> => {
       throw new Error("E-Mail-Service ist nicht konfiguriert");
     }
 
-    const { _hp, _t, ...contactData } = await req.json();
+    if (req.method !== "POST") {
+      return new Response(JSON.stringify({ success: false, error: "Method not allowed" }), { status: 405, headers: { "Content-Type": "application/json", ...corsHeaders } });
+    }
+    const raw = await req.text();
+    if (raw.length > 10_000) {
+      return new Response(JSON.stringify({ success: false, error: "Anfrage zu gross" }), { status: 413, headers: { "Content-Type": "application/json", ...corsHeaders } });
+    }
+    const body = JSON.parse(raw) as Record<string, unknown>;
+    const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+    const contactData: ContactFormData = {
+      name: str(body.name).replace(/[\r\n]+/g, " "),
+      email: str(body.email).replace(/[\r\n]+/g, ""),
+      phone: str(body.phone),
+      service: str(body.service),
+      message: str(body.message),
+    };
+    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
 
-    // Spam detection: honeypot filled or submission too fast (<3s)
-    if (_hp || (typeof _t === "number" && _t < 3000)) {
-      console.log("Spam detected, silently rejected");
+    const spamReason = detectSpam({ ...contactData, meta: body, ip });
+    if (spamReason) {
+      console.log("Spam silently dropped:", spamReason);
       return new Response(
         JSON.stringify({ success: true, message: "E-Mail erfolgreich gesendet" }),
         { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } },
@@ -225,7 +243,7 @@ const handler = async (req: Request): Promise<Response> => {
       throw new Error(result.data?.error || "E-Mail konnte nicht gesendet werden");
     }
 
-    console.log("Email sent successfully:", result);
+    console.log("Email sent successfully");
 
     return new Response(
       JSON.stringify({ success: true, message: "E-Mail erfolgreich gesendet" }),
@@ -236,7 +254,7 @@ const handler = async (req: Request): Promise<Response> => {
     );
   } catch (error: unknown) {
     console.error("Error in send-contact-email function:", error);
-    const errorMessage = error instanceof Error ? error.message : "Unbekannter Fehler";
+    const errorMessage = "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.";
     return new Response(
       JSON.stringify({ success: false, error: errorMessage }),
       {

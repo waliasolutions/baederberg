@@ -149,22 +149,24 @@ const Contact = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-muted-foreground mb-1">Name</label>
-                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
+                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required maxLength={100} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-muted-foreground mb-1">E-Mail</label>
-                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
+                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={254} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
                 </div>
               </div>
               
               <div className="mb-4">
                 <label htmlFor="phone" className="block text-sm font-medium text-muted-foreground mb-1">Telefon</label>
-                <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
+                <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} maxLength={30} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[44px]" />
               </div>
               
               <div aria-hidden="true" style={{ position: 'absolute', left: '-5000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
-                <label htmlFor="_office_phone">Phone</label>
-                <input type="text" id="_office_phone" {...honeypotProps} />
+                <label htmlFor="_hp_fax">Fax</label>
+                <input type="text" {...honeypotProps('_hp_fax')} />
+                <label htmlFor="_hp_url">Website</label>
+                <input type="text" {...honeypotProps('_hp_url')} />
               </div>
 
               <div className="mb-4">
@@ -178,7 +180,7 @@ const Contact = () => {
               
               <div className="mb-6">
                 <label htmlFor="message" className="block text-sm font-medium text-muted-foreground mb-1">Nachricht</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={4} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+                <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={4} maxLength={2000} className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
               </div>
               
               <button 

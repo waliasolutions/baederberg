@@ -1,28 +1,32 @@
 import { useState, useRef, useCallback } from 'react';
 
-const HONEYPOT_FIELD = '_office_phone';
-const MIN_SUBMIT_TIME_MS = 3000;
+// Client-side traps; the server (send-contact-email/spam.ts) is the source of truth for all rules.
+export const HONEYPOT_FIELDS = ['_hp_fax', '_hp_url'] as const;
+type HoneypotField = (typeof HONEYPOT_FIELDS)[number];
+const MIN_SUBMIT_TIME_MS = 3500;
 
 export function useSpamProtection() {
   const mountedAt = useRef(Date.now());
-  const [honeypotValue, setHoneypotValue] = useState('');
+  const [values, setValues] = useState<Record<HoneypotField, string>>({ _hp_fax: '', _hp_url: '' });
 
-  const honeypotProps = {
-    name: HONEYPOT_FIELD,
-    value: honeypotValue,
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setHoneypotValue(e.target.value),
+  const honeypotProps = (field: HoneypotField) => ({
+    id: field,
+    name: field,
+    value: values[field],
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setValues((v) => ({ ...v, [field]: e.target.value })),
     tabIndex: -1,
     autoComplete: 'off',
-  };
+  });
 
-  const getSpamFields = useCallback(() => ({
-    _hp: honeypotValue,
-    _t: Date.now() - mountedAt.current,
-  }), [honeypotValue]);
+  const getSpamFields = useCallback(
+    () => ({ ...values, _t: Date.now() - mountedAt.current, _js: '1' }),
+    [values],
+  );
 
-  const isSpamLikely = useCallback(() => {
-    return honeypotValue !== '' || Date.now() - mountedAt.current < MIN_SUBMIT_TIME_MS;
-  }, [honeypotValue]);
+  const isSpamLikely = useCallback(
+    () => Object.values(values).some((v) => v !== '') || Date.now() - mountedAt.current < MIN_SUBMIT_TIME_MS,
+    [values],
+  );
 
   return { honeypotProps, getSpamFields, isSpamLikely };
 }
