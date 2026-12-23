@@ -5,8 +5,6 @@ interface SEOContent {
   metaTitle?: string;
   metaDescription?: string;
   ogImage?: string;
-  gtmId?: string;
-  gtmHead?: string;
   language?: string;
   hreflang?: string;
 }
@@ -44,8 +42,6 @@ export function SEOHead({ title, description, ogImage, noIndex }: SEOHeadProps) 
   const finalOgImage = ogImage || seoContent?.ogImage || defaultOgImage;
   const language = seoContent?.language || 'de-CH';
   const hreflang = seoContent?.hreflang || 'de-CH';
-  const gtmId = seoContent?.gtmId;
-  const gtmHead = seoContent?.gtmHead;
   
   // Use published domain for SEO
   const publishedDomain = 'https://baederberg.ch';
@@ -83,22 +79,7 @@ export function SEOHead({ title, description, ogImage, noIndex }: SEOHeadProps) 
       
       {/* No index if specified */}
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
-      
-      {/* Google Tag Manager - Head */}
-      {gtmId && (
-        <script>
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','${gtmId}');`}
-        </script>
-      )}
-      
-      {/* Custom GTM Head Code */}
-      {gtmHead && (
-        <script>{gtmHead}</script>
-      )}
+
     </Helmet>
   );
 }

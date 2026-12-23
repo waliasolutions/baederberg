@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, ChevronRight, Shield, MapPin, Twitter, Youtube } from 'lucide-react';
+import { telHref } from '@/lib/utils';
 import { useSectionContent } from '@/cms/context/ContentProvider';
 import { defaultContent } from '@/cms/schema';
 
@@ -182,11 +183,11 @@ const Footer = () => {
                 {street}<br />
                 {city}
               </li>
-              <li className="text-footer-foreground/80">
-                {phone}
+              <li>
+                <a href={telHref(phone)} className="text-footer-foreground/80 hover:text-footer-foreground transition-colors">{phone}</a>
               </li>
-              <li className="text-footer-foreground/80">
-                {email}
+              <li>
+                <a href={`mailto:${email}`} className="text-footer-foreground/80 hover:text-footer-foreground transition-colors">{email}</a>
               </li>
             </ul>
           </div>

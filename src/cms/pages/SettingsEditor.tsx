@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
-import { Save, Globe, Code, Building2, Loader2, Settings } from 'lucide-react';
+import { Save, Globe, Building2, Loader2, Settings } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ImagePicker from '../components/ImagePicker';
@@ -16,9 +16,6 @@ interface SEOData {
   metaTitle: string;
   metaDescription: string;
   ogImage: string;
-  gtmId: string;
-  gtmHead: string;
-  gtmBody: string;
   language: string;
   timezone: string;
   hreflang: string;
@@ -44,9 +41,6 @@ const defaultSEO: SEOData = {
   metaTitle: 'Bäderberg - Bad & Innenausbau',
   metaDescription: 'Ihr Spezialist für hochwertige Bad- und Innenrenovationen in der Region Zürich und Umgebung.',
   ogImage: '',
-  gtmId: '',
-  gtmHead: '',
-  gtmBody: '',
   language: 'de-CH',
   timezone: 'Europe/Zurich',
   hreflang: 'de-CH'
@@ -196,14 +190,10 @@ export default function SettingsEditor() {
         </div>
 
         <Tabs defaultValue="seo" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="seo" className="flex items-center gap-2">
               <Globe className="h-4 w-4" />
               SEO & Meta
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="flex items-center gap-2">
-              <Code className="h-4 w-4" />
-              Analytics
             </TabsTrigger>
             <TabsTrigger value="business" className="flex items-center gap-2">
               <Building2 className="h-4 w-4" />
@@ -264,46 +254,6 @@ export default function SettingsEditor() {
                     <Label>Zeitzone</Label>
                     <Input value={seoData.timezone} onChange={(e) => updateSEO('timezone', e.target.value)} />
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Analytics Tab */}
-          <TabsContent value="analytics" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Google Tag Manager</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="gtmId">GTM Container-ID</Label>
-                  <Input
-                    id="gtmId"
-                    value={seoData.gtmId}
-                    onChange={(e) => updateSEO('gtmId', e.target.value)}
-                    placeholder="GTM-XXXXXXX"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Benutzerdefinierter Code (Head)</Label>
-                  <Textarea
-                    value={seoData.gtmHead}
-                    onChange={(e) => updateSEO('gtmHead', e.target.value)}
-                    rows={4}
-                    className="font-mono text-sm"
-                    placeholder="<!-- Zusätzlicher Code für den Head-Bereich -->"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Benutzerdefinierter Code (Body)</Label>
-                  <Textarea
-                    value={seoData.gtmBody}
-                    onChange={(e) => updateSEO('gtmBody', e.target.value)}
-                    rows={4}
-                    className="font-mono text-sm"
-                    placeholder="<!-- Zusätzlicher Code für den Body-Bereich -->"
-                  />
                 </div>
               </CardContent>
             </Card>

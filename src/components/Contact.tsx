@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSectionContent } from '@/cms/context/ContentProvider';
 import { useSpamProtection } from '@/hooks/use-spam-protection';
+import { telHref } from '@/lib/utils';
 
 interface ContactContent {
   heading?: string;
@@ -94,8 +95,8 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: <Phone size={18} />, title: "Telefon", content: phone },
-    { icon: <Mail size={18} />, title: "E-Mail", content: email },
+    { icon: <Phone size={18} />, title: "Telefon", content: <a href={telHref(phone)} className="hover:text-primary transition-colors">{phone}</a> },
+    { icon: <Mail size={18} />, title: "E-Mail", content: <a href={`mailto:${email}`} className="hover:text-primary transition-colors">{email}</a> },
     { 
       icon: <MapPin size={18} />, 
       title: "Unser Standort", 
@@ -227,7 +228,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h5 className="font-medium mb-1">{item.title}</h5>
-                      <p className="text-muted-foreground">{item.content}</p>
+                      <div className="text-muted-foreground">{item.content}</div>
                     </div>
                   </div>
                 ))}

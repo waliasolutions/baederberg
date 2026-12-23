@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TestimonialCard from '@/components/TestimonialCard';
 import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
+import { telHref } from '@/lib/utils';
  import { Check } from 'lucide-react';
 import { realTestimonials } from '@/data/testimonials';
 import { usePublicContent } from '@/cms/context/ContentProvider';
@@ -336,7 +337,7 @@ const RegionPage = () => {
                   
                   <div className="flex items-center">
                     <Phone className="h-5 w-5 text-primary mr-3 flex-shrink-0" />
-                    <a href={`tel:${region.contact.phone.replace(/\s/g, '')}`} className="text-foreground hover:text-primary transition-colors">
+                    <a href={telHref(region.contact.phone)} className="text-foreground hover:text-primary transition-colors">
                       {region.contact.phone}
                     </a>
                   </div>

@@ -378,20 +378,6 @@ export const contentSchema: Record<string, SectionSchema> = {
       label: 'OG-Image',
       helpText: 'Falls leer, wird das erste Hero-Bild verwendet'
     },
-    gtmId: {
-      type: 'text',
-      maxLength: 20,
-      label: 'GTM Container-ID',
-      placeholder: 'GTM-XXXXXXX'
-    },
-    gtmHead: {
-      type: 'richtext',
-      label: 'GTM Head Code'
-    },
-    gtmBody: {
-      type: 'richtext',
-      label: 'GTM Body Code'
-    },
     language: {
       type: 'text',
       maxLength: 10,
@@ -579,9 +565,6 @@ export const defaultContent: Record<string, any> = {
     metaTitle: 'Bäderberg - Bad & Innenausbau',
     metaDescription: 'Ihr Spezialist für hochwertige Bad- und Innenrenovationen in der Region Zürich und Umgebung.',
     ogImage: '',
-    gtmId: '',
-    gtmHead: '',
-    gtmBody: '',
     language: 'de-CH',
     timezone: 'Europe/Zurich',
     hreflang: 'de-CH'

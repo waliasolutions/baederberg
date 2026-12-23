@@ -33,3 +33,8 @@ export function hexToHsl(hex: string): string {
 
   return `${Math.round(h * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 }
+
+/** tel: link for a displayed phone number (whitespace removed) */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/\s/g, '')}`;
+}
