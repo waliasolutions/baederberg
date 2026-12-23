@@ -2,6 +2,26 @@
 <!DOCTYPE html>
 <html lang="de-CH">
   <head>
+    <!-- Consent Mode: default from the stored choice, must run before GTM -->
+    <script>
+      (function (w) {
+        var KEY = 'cookie-consent';
+        w.dataLayer = w.dataLayer || [];
+        function gtag() { w.dataLayer.push(arguments); }
+        function state(v) { return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }; }
+        var stored = null;
+        try { stored = w.localStorage.getItem(KEY); } catch (e) {}
+        gtag('consent', 'default', state(stored === 'granted' ? 'granted' : 'denied'));
+        w.cookieConsent = {
+          choice: stored,
+          set: function (v) {
+            try { w.localStorage.setItem(KEY, v); } catch (e) {}
+            this.choice = v;
+            gtag('consent', 'update', state(v));
+          }
+        };
+      })(window);
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

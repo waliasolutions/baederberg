@@ -136,7 +136,7 @@ const DatenschutzPage = () => {
 
                 <h3 className="text-lg font-semibold mt-6 mb-3">c) Cookie-Verwaltung</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Sie können Ihren Browser so konfigurieren, dass keine Cookies auf Ihrem Endgerät gespeichert werden oder stets ein Hinweis erscheint, bevor ein neuer Cookie angelegt wird. Die vollständige Deaktivierung von Cookies kann jedoch dazu führen, dass Sie nicht alle Funktionen unserer Website nutzen können.
+                  Analyse- und Marketing-Cookies werden erst gesetzt, nachdem Sie im Cookie-Hinweis zugestimmt haben. Ihre Auswahl können Sie jederzeit über den Link «Cookie-Einstellungen» am Seitenende ändern. Zusätzlich können Sie Ihren Browser so konfigurieren, dass keine Cookies auf Ihrem Endgerät gespeichert werden oder stets ein Hinweis erscheint, bevor ein neuer Cookie angelegt wird. Die vollständige Deaktivierung von Cookies kann jedoch dazu führen, dass Sie nicht alle Funktionen unserer Website nutzen können.
                 </p>
 
                 {/* 6. Google Tag Manager */}

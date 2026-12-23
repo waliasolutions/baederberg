@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, ChevronRight, Shield, MapPin, Twitter, Youtube } from 'lucide-react';
 import { telHref } from '@/lib/utils';
+import { OPEN_COOKIE_BANNER_EVENT } from './CookieBanner';
 import { useSectionContent } from '@/cms/context/ContentProvider';
 import { defaultContent } from '@/cms/schema';
 
@@ -208,6 +209,13 @@ const Footer = () => {
             <Link to="/agb" className="hover:text-footer-foreground transition-colors">
               AGB
             </Link>
+            <button
+              type="button"
+              className="hover:text-footer-foreground transition-colors"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_BANNER_EVENT))}
+            >
+              Cookie-Einstellungen
+            </button>
           </div>
         </div>
       </div>

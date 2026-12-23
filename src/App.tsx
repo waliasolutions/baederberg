@@ -26,6 +26,7 @@ import { UserManagement } from "./cms/pages/UserManagement";
 import ContentEditor from "./cms/pages/ContentEditor";
 import SettingsEditor from "./cms/pages/SettingsEditor";
 import { HelmetProvider } from 'react-helmet-async';
+import CookieBanner from "./components/CookieBanner";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,7 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
+            <CookieBanner />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/region/:regionId" element={<RegionPage />} />
