@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useSectionContent } from '@/cms/context/ContentProvider';
 import { useSpamProtection } from '@/hooks/use-spam-protection';
 import { telHref } from '@/lib/utils';
+import { openingHours } from '@/data/openingHours';
 
 interface ContactContent {
   heading?: string;
@@ -245,14 +246,12 @@ const Contact = () => {
               <h4 className="text-xl md:text-2xl font-semibold mb-6">Wann Sie uns erreichen</h4>
               
               <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span>Montag - Freitag</span>
-                  <span className="font-medium">08:00 - 18:00</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Samstag</span>
-                  <span className="font-medium">09:00 - 16:00</span>
-                </div>
+                {openingHours.map(({ label, opens, closes }) => (
+                  <div key={label} className="flex justify-between">
+                    <span>{label}</span>
+                    <span className="font-medium">{opens} - {closes}</span>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>

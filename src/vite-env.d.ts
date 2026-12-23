@@ -9,3 +9,8 @@ interface Window {
     set: (choice: CookieConsentChoice) => void;
   };
 }
+
+interface Window {
+  /** CMS content embedded by the build-time prerender */
+  __INITIAL_CONTENT__?: Record<string, unknown>;
+}

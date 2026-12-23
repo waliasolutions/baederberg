@@ -1,1 +1,2 @@
 - Contact-form spam rules live only in supabase/functions/send-contact-email/spam.ts (server SSOT); the client hook just supplies honeypots/timing, because client checks are bypassable.
+- Public pages are prerendered at build time by prerender.ts (Vite plugin) from src/routes.tsx; it also writes sitemap.xml, llms.txt, 404.html and _redirects. Add new public pages to publicRoutes only; code that runs during render must not touch window/document.

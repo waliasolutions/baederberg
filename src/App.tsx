@@ -3,19 +3,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Index from "./pages/Index";
-import RegionPage from "./pages/RegionPage";
 import NotFound from "./pages/NotFound";
-import BadumbauPage from "./pages/BadumbauPage";
-
-import InnenausbauPage from "./pages/InnenausbauPage";
-import ProjektePage from "./pages/ProjektePage";
-import KarrierePage from "./pages/KarrierePage";
-import AgbPage from "./pages/AgbPage";
-import UeberUnsPage from "./pages/UeberUnsPage";
-import ImpressumPage from "./pages/ImpressumPage";
-import DatenschutzPage from "./pages/DatenschutzPage";
-import { useEffect } from "react";
+import { publicRoutes } from "./routes";
+import { useEffect, type ReactNode } from "react";
 
 // CMS
 import { ContentProvider } from "./cms/context/ContentProvider";
@@ -40,46 +30,57 @@ const ScrollToTop = () => {
   return null;
 };
 
-const App = () => (
-  <HelmetProvider>
+interface AppProvidersProps {
+  children: ReactNode;
+  initialContent?: Record<string, unknown>;
+  helmetContext?: object;
+}
+
+/** Everything around the router; the build-time prerender wraps a StaticRouter with it. */
+export const AppProviders = ({ children, initialContent, helmetContext }: AppProvidersProps) => (
+  <HelmetProvider context={helmetContext}>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <ContentProvider>
+        <ContentProvider initialContent={initialContent}>
           <Toaster />
           <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <CookieBanner />
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/region/:regionId" element={<RegionPage />} />
-              <Route path="/badumbau" element={<BadumbauPage />} />
-              
-              <Route path="/innenausbau" element={<InnenausbauPage />} />
-              <Route path="/projekte" element={<ProjektePage />} />
-              <Route path="/karriere" element={<KarrierePage />} />
-              <Route path="/agb" element={<AgbPage />} />
-              <Route path="/ueber-uns" element={<UeberUnsPage />} />
-              <Route path="/impressum" element={<ImpressumPage />} />
-              <Route path="/datenschutz" element={<DatenschutzPage />} />
-              
-              {/* CMS Admin Routes */}
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/admin/content" element={<ContentEditor />} />
-              <Route path="/admin/content/:pageType" element={<ContentEditor />} />
-              <Route path="/admin/content/:pageType/:regionSlug" element={<ContentEditor />} />
-              <Route path="/admin/media" element={<MediaLibrary />} />
-              <Route path="/admin/settings" element={<SettingsEditor />} />
-              <Route path="/admin/users" element={<UserManagement />} />
-              
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
+          {children}
         </ContentProvider>
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>
+);
+
+export const AppRoutes = () => (
+  <>
+    <ScrollToTop />
+    <CookieBanner />
+    <Routes>
+      {publicRoutes.map(({ path, element }) => (
+        <Route key={path} path={path} element={element} />
+      ))}
+
+      {/* CMS Admin Routes */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin/content" element={<ContentEditor />} />
+      <Route path="/admin/content/:pageType" element={<ContentEditor />} />
+      <Route path="/admin/content/:pageType/:regionSlug" element={<ContentEditor />} />
+      <Route path="/admin/media" element={<MediaLibrary />} />
+      <Route path="/admin/settings" element={<SettingsEditor />} />
+      <Route path="/admin/users" element={<UserManagement />} />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

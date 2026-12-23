@@ -6,7 +6,7 @@ export const OPEN_COOKIE_BANNER_EVENT = 'cookie-banner:open';
 
 const CookieBanner = () => {
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(() => window.cookieConsent.choice === null);
+  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.cookieConsent.choice === null);
 
   useEffect(() => {
     const show = () => setOpen(true);

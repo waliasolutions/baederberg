@@ -196,6 +196,14 @@ const RegionPage = () => {
       <SEOHead 
         title={region.metaTitle || `${region.title} - Bäderberg`}
         description={region.metaDescription || region.description}
+        jsonLd={[{
+          '@type': 'FAQPage',
+          mainEntity: region.faq.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        }]}
       />
       <Header />
       

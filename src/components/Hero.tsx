@@ -21,7 +21,8 @@ const Hero = () => {
   const heroContent = useSectionContent<HeroContent>('hero');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
-  const [imagesLoaded, setImagesLoaded] = useState(false);
+  // The build-time prerender has no image loading, so it renders the first slide directly
+  const [imagesLoaded, setImagesLoaded] = useState(typeof window === 'undefined');
   
   // Use CMS slides if available, otherwise use schema defaults (SSOT)
   const schemaDefaults = defaultContent.hero?.slides || [];
