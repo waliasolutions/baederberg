@@ -5,18 +5,20 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import { publicRoutes } from "./routes";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 // CMS
 import { ContentProvider } from "./cms/context/ContentProvider";
-import { AdminLogin } from "./cms/pages/AdminLogin";
-import { AdminDashboard } from "./cms/pages/AdminDashboard";
-import { MediaLibrary } from "./cms/pages/MediaLibrary";
-import { UserManagement } from "./cms/pages/UserManagement";
-import ContentEditor from "./cms/pages/ContentEditor";
-import SettingsEditor from "./cms/pages/SettingsEditor";
 import { HelmetProvider } from 'react-helmet-async';
 import CookieBanner from "./components/CookieBanner";
+
+// The CMS admin is loaded on demand, so public visitors do not download it
+const AdminLogin = lazy(() => import("./cms/pages/AdminLogin").then((m) => ({ default: m.AdminLogin })));
+const AdminDashboard = lazy(() => import("./cms/pages/AdminDashboard").then((m) => ({ default: m.AdminDashboard })));
+const MediaLibrary = lazy(() => import("./cms/pages/MediaLibrary").then((m) => ({ default: m.MediaLibrary })));
+const UserManagement = lazy(() => import("./cms/pages/UserManagement").then((m) => ({ default: m.UserManagement })));
+const ContentEditor = lazy(() => import("./cms/pages/ContentEditor"));
+const SettingsEditor = lazy(() => import("./cms/pages/SettingsEditor"));
 
 const queryClient = new QueryClient();
 
@@ -55,6 +57,7 @@ export const AppRoutes = () => (
   <>
     <ScrollToTop />
     <CookieBanner />
+    <Suspense fallback={null}>
     <Routes>
       {publicRoutes.map(({ path, element }) => (
         <Route key={path} path={path} element={element} />
@@ -72,6 +75,7 @@ export const AppRoutes = () => (
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   </>
 );
 

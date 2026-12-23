@@ -6,7 +6,7 @@ import { CheckCircle } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 import { useTestimonialsByProject } from '@/cms/hooks/useTestimonials';
-import SEOHead, { BUSINESS_ID } from '@/components/SEOHead';
+import SEOHead, { BUSINESS_ID, reviewsJsonLd } from '@/components/SEOHead';
 import { usePageContent } from '@/cms/hooks/usePageContent';
 
 const BadumbauPage = () => {
@@ -26,7 +26,7 @@ const BadumbauPage = () => {
           name: pageContent.heroHeading,
           description: pageContent.metaDescription,
           provider: { '@id': BUSINESS_ID },
-        }]}
+        }, reviewsJsonLd(testimonials)]}
       />
       <Header />
       

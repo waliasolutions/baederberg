@@ -5,12 +5,14 @@ import VideoSection from '@/components/VideoSection';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import SEOHead from '@/components/SEOHead';
+import SEOHead, { reviewsJsonLd } from '@/components/SEOHead';
+import { useHomepageTestimonials } from '@/cms/hooks/useTestimonials';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const Index = () => {
   const location = useLocation();
+  const { testimonials } = useHomepageTestimonials();
   
   useEffect(() => {
     // Scroll to the anchor when loading the page with a hash
@@ -29,7 +31,7 @@ const Index = () => {
   
   return (
     <div className="min-h-screen bg-background overflow-hidden w-full">
-      <SEOHead />
+      <SEOHead jsonLd={[reviewsJsonLd(testimonials)]} />
       <Header />
       <Hero />
       <div className="w-full max-w-full overflow-x-hidden">

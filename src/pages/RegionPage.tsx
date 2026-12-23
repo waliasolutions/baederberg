@@ -9,7 +9,7 @@ import { telHref } from '@/lib/utils';
 import { realTestimonials } from '@/data/testimonials';
 import { usePublicContent } from '@/cms/context/ContentProvider';
 import { defaultContent } from '@/cms/schema';
-import SEOHead from '@/components/SEOHead';
+import SEOHead, { reviewsJsonLd } from '@/components/SEOHead';
 // Static hero images for all 15 regions (build-safe /public/ paths)
 const regionHeroImages: Record<string, string> = {
   'zurich': '/assets/regions/zurich-interior.jpg',
@@ -203,7 +203,7 @@ const RegionPage = () => {
             name: question,
             acceptedAnswer: { '@type': 'Answer', text: answer },
           })),
-        }]}
+        }, reviewsJsonLd(region.testimonials)]}
       />
       <Header />
       

@@ -34,6 +34,19 @@ export const SITE_URL = 'https://baederberg.ch';
 /** @id of the business node, for page-level structured data that refers to it */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
+/** Marks up the customer reviews shown on a page as reviews of the business. */
+export function reviewsJsonLd(reviews: { author: string; quote: string; rating?: number }[]) {
+  return {
+    '@id': BUSINESS_ID,
+    review: reviews.map(({ author, quote, rating = 5 }) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: author },
+      reviewBody: quote,
+      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: 5 },
+    })),
+  };
+}
+
 interface HeroSlide {
   backgroundImage?: string;
 }
